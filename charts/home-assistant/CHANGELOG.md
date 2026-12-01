@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.22](https://github.com/TobiasGoetz/helm-charts/compare/home-assistant-v1.4.21...home-assistant-v1.4.22) (2026-12-01)
+
+
+### Dependencies
+
+* update ghcr.io/matter-js/matterjs-server docker tag to v1.6.1 ([#112](https://github.com/TobiasGoetz/helm-charts/issues/112)) ([1dc2b80](https://github.com/TobiasGoetz/helm-charts/commit/1dc2b80ff13a3c0b7f6cc0b395b4fcd3a8526992))
+
 ## [1.4.21](https://github.com/TobiasGoetz/helm-charts/compare/home-assistant-v1.4.20...home-assistant-v1.4.21) (2026-11-23)
 
 
