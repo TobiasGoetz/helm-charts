@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.12](https://github.com/TobiasGoetz/helm-charts/compare/uptime-kuma-v1.1.11...uptime-kuma-v1.1.12) (2026-12-01)
+
+
+### Dependencies
+
+* update louislam/uptime-kuma docker tag to v2.5.13 ([#113](https://github.com/TobiasGoetz/helm-charts/issues/113)) ([a4bb1fe](https://github.com/TobiasGoetz/helm-charts/commit/a4bb1fecf2932a6934dc373c48117b7c8e459e1f))
+
 ## [1.1.11](https://github.com/TobiasGoetz/helm-charts/compare/uptime-kuma-v1.1.10...uptime-kuma-v1.1.11) (2026-11-17)
 
 
