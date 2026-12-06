@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.4](https://github.com/TobiasGoetz/helm-charts/compare/blocky-v1.4.3...blocky-v1.4.4) (2026-12-06)
+
+
+### Dependencies
+
+* update ghcr.io/0xerr0r/blocky docker tag to v0.38.0 ([#118](https://github.com/TobiasGoetz/helm-charts/issues/118)) ([281e839](https://github.com/TobiasGoetz/helm-charts/commit/281e839aa63eea014f2de48d0dd06cc4b33d15aa))
+
 ## [1.4.3](https://github.com/TobiasGoetz/helm-charts/compare/blocky-v1.4.2...blocky-v1.4.3) (2026-11-21)
 
 
