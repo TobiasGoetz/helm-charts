@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.24](https://github.com/TobiasGoetz/helm-charts/compare/home-assistant-v1.4.23...home-assistant-v1.4.24) (2026-12-07)
+
+
+### Dependencies
+
+* update ghcr.io/home-assistant/home-assistant docker tag to v2026.12.1 ([#121](https://github.com/TobiasGoetz/helm-charts/issues/121)) ([400ad8f](https://github.com/TobiasGoetz/helm-charts/commit/400ad8f590c862054260110acf83ce286de0b24e))
+
 ## [1.4.23](https://github.com/TobiasGoetz/helm-charts/compare/home-assistant-v1.4.22...home-assistant-v1.4.23) (2026-12-02)
 
 
