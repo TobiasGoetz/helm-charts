@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v1.3.2...twitch-drops-miner-v1.3.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* restart twitch-drops-miner on /health failure ([#128](https://github.com/TobiasGoetz/helm-charts/issues/128)) ([e0cbdad](https://github.com/TobiasGoetz/helm-charts/commit/e0cbdadc97d29b84fd5cd264279c9463af28abf4))
+
 ## [1.3.2](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v1.3.1...twitch-drops-miner-v1.3.2) (2026-11-08)
 
 
