@@ -1,6 +1,6 @@
 # Twitch Drops Miner
 
-[Twitch Drops Miner](https://github.com/DevilXD/TwitchDropsMiner) (Docker image: [dungfu/twitch-drops-miner](https://github.com/fireph/docker-twitch-drops-miner)) on Kubernetes.
+[Twitch Drops Miner](https://github.com/rangermix/TwitchDropsMiner) on Kubernetes.
 
 See [values.yaml](values.yaml) for all options.
 

@@ -1,13 +1,13 @@
 replicaCount: 1
 
 image:
-  repository: dungfu/twitch-drops-miner
-  tag: "16.dev@sha256:a4c1f98e3678d1ae07817d042ba884f8d3ac240ca70964db9c0576953f0742f0"
+  repository: rangermix/twitch-drops-miner
+  tag: "2.9.0"
   pullPolicy: IfNotPresent
 
 service:
   type: ClusterIP
-  port: 5800
+  port: 8080
 
 ingress:
   enabled: true
@@ -26,10 +26,13 @@ auth:
       namespace: authentik
       port: 80
 
+# Shared memory for the embedded Twitch login browser.
+shmSize: 256Mi
+
 env:
-  # Twitch login fails with "unsupported browser" when TZ is unset.
-  # https://github.com/fireph/docker-twitch-drops-miner/issues/73
   TZ: Europe/Berlin
+  # Empty = chart sets https://{{ ingress.host }} when ingress is enabled.
+  PUBLIC_BASE_URL: ""
 
 resources:
   limits:
@@ -39,15 +42,10 @@ resources:
     cpu: 250m
     memory: 512Mi
 
-# App config PVC (container path required by dungfu/twitch-drops-miner).
+# App data PVC (settings, credentials, drop history).
 persistence:
   enabled: true
   size: 1Gi
-  mountPath: /TwitchDropsMiner/config
+  mountPath: /app/data
   # Empty = default StorageClass (e.g. local-path on k3s).
   storageClass: ""
-  # Separate cache volume.
-  cache:
-    enabled: true
-    size: 2Gi
-    mountPath: /TwitchDropsMiner/cache
