@@ -99,15 +99,11 @@ jobs:
           fi
           helm push "${packages[0]}" "oci://ghcr.io/${OWNER}/helm-charts"
 
-  publish-pages:
+  # Build and deploy are separate so deploy-pages does not race a just-uploaded artifact.
+  # https://github.com/actions/deploy-pages/issues/451
+  build-pages:
     needs: package
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Install Helm
         uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310
@@ -203,6 +199,16 @@ jobs:
         with:
           path: site
 
+  deploy-pages:
+    needs: build-pages
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
