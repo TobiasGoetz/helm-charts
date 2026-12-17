@@ -97,17 +97,7 @@ jobs:
             echo "expected exactly one package for ${name}, found: ${packages[*]-none}"
             exit 1
           fi
-          if output=$(helm push "${packages[0]}" "oci://ghcr.io/${OWNER}/helm-charts" 2>&1); then
-            printf '%s\n' "$output"
-          else
-            status=$?
-            printf '%s\n' "$output"
-            if grep -Eqi 'already exists|409 Conflict' <<<"$output"; then
-              echo "chart already published"
-            else
-              exit "$status"
-            fi
-          fi
+          helm push "${packages[0]}" "oci://ghcr.io/${OWNER}/helm-charts"
 
   # Build and deploy are separate so deploy-pages does not race a just-uploaded artifact.
   # https://github.com/actions/deploy-pages/issues/451
