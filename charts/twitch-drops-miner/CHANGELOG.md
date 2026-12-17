@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v1.3.3...twitch-drops-miner-v2.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* switch twitch-drops-miner to rangermix/TwitchDropsMiner ([#131](https://github.com/TobiasGoetz/helm-charts/issues/131))
+
+### Features
+
+* switch twitch-drops-miner to rangermix/TwitchDropsMiner ([#131](https://github.com/TobiasGoetz/helm-charts/issues/131)) ([e8d4098](https://github.com/TobiasGoetz/helm-charts/commit/e8d4098b4fc5e6af2eeac260b44efd6624642797))
+
 ## [1.3.3](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v1.3.2...twitch-drops-miner-v1.3.3) (2026-12-17)
 
 
