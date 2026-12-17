@@ -18,13 +18,6 @@
       "matchManagers": ["github-actions"],
       "semanticCommitType": "ci",
       "semanticCommitScope": null
-    },
-    {
-      "description": "16.dev.<git sha> tags do not sort. Track the moving 16.dev tag by digest.",
-      "matchPackageNames": ["dungfu/twitch-drops-miner"],
-      "pinDigests": true,
-      "ignoreUnstable": false,
-      "allowedVersions": "/^16\\.dev$/"
     }
   ]
 }

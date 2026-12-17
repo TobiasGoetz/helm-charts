@@ -16,31 +16,36 @@ spec:
       labels:
         app: {{ .Release.Name }}
     spec:
+      terminationGracePeriodSeconds: 30
       containers:
         - name: {{ .Release.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          {{- if .Values.env }}
           env:
             {{- range $key, $value := .Values.env }}
+            {{- if and (eq $key "PUBLIC_BASE_URL") (or (not $value) (eq $value "")) }}
+            {{- else }}
             - name: {{ $key }}
               value: "{{ $value }}"
             {{- end }}
-          {{- end }}
+            {{- end }}
+            {{- $publicBaseUrl := dig "PUBLIC_BASE_URL" "" (.Values.env | default dict) }}
+            {{- if and (or (not $publicBaseUrl) (eq $publicBaseUrl "")) .Values.ingress.enabled .Values.ingress.host }}
+            - name: PUBLIC_BASE_URL
+              value: "https://{{ .Values.ingress.host }}"
+            {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
-          # /health returns non-200 when mining crashes while the WebUI stays up
-          # https://github.com/fireph/docker-twitch-drops-miner/issues/76
           readinessProbe:
             httpGet:
-              path: /health
+              path: /healthz
               port: http
             initialDelaySeconds: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /health
+              path: /healthz
               port: http
             initialDelaySeconds: 60
             periodSeconds: 30
@@ -49,23 +54,20 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- end }}
-          {{- if .Values.persistence.enabled }}
           volumeMounts:
-            - name: config
+            - name: dshm
+              mountPath: /dev/shm
+            {{- if .Values.persistence.enabled }}
+            - name: data
               mountPath: {{ .Values.persistence.mountPath }}
-            {{- if .Values.persistence.cache.enabled }}
-            - name: cache
-              mountPath: {{ .Values.persistence.cache.mountPath }}
             {{- end }}
-          {{- end }}
-      {{- if .Values.persistence.enabled }}
       volumes:
-        - name: config
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ .Values.shmSize }}
+        {{- if .Values.persistence.enabled }}
+        - name: data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-config
-        {{- if .Values.persistence.cache.enabled }}
-        - name: cache
-          persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-cache
+            claimName: {{ .Release.Name }}-data
         {{- end }}
-      {{- end }}
