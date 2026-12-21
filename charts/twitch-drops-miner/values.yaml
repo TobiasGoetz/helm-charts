@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: rangermix/twitch-drops-miner
-  tag: "2.9.0"
+  tag: "2.9.1"
   pullPolicy: IfNotPresent
 
 service:
