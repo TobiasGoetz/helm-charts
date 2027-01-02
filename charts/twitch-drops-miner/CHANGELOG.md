@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.4](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v2.0.3...twitch-drops-miner-v2.0.4) (2027-01-02)
+
+
+### Dependencies
+
+* update rangermix/twitch-drops-miner docker tag to v2.10.0 ([#147](https://github.com/TobiasGoetz/helm-charts/issues/147)) ([148904d](https://github.com/TobiasGoetz/helm-charts/commit/148904d886b6a6e51c83f02278712b8559353a03))
+
 ## [2.0.3](https://github.com/TobiasGoetz/helm-charts/compare/twitch-drops-miner-v2.0.2...twitch-drops-miner-v2.0.3) (2027-01-01)
 
 
